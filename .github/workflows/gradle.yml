@@ -19,12 +19,13 @@ jobs:
           java-version: 11
           distribution: 'zulu'
           cache: 'gradle'
-      - name: Install slice2java
+      - name: Install slice2java and slice2html
         run: |
           sudo apt-get install -y libmcpp-dev
           wget -q https://github.com/glencoesoftware/zeroc-ice-ubuntu2604-x86_64/releases/download/20260731/Ice-3.6.5-ubuntu2604-x86_64.tar.gz
           tar xf Ice-3.6.5-ubuntu2604-x86_64.tar.gz -C /opt/
           rm Ice-*.tar.gz
+          echo "/opt/Ice-3.6.5/bin" >> $GITHUB_PATH
       - name: Build
         run: ./gradlew build
       - name: Publish snapshot
